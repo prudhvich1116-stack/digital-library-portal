@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Andhra Loyola PG Library – eLibrary Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --primary: #1c2754;
+      --primary-soft: #24336b;
+      --accent: #ffcc33;
+      --accent-soft: #ffd95c;
+      --bg: #f5f7fb;
+      --border-radius-lg: 18px;
+      --border-radius-md: 14px;
+      --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: ;
+    }
+
+    body {
+      background:
+        linear-gradient(to bottom, rgba(7, 14, 52, 0.96), rgba(7, 14, 52, 0.7)),
+        /* 👉 change this to your own background image */
+        url("images/library-bg.jpg") no-repeat center top / cover fixed;
+      color: oklch(21.749% 0.04608 336.093);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    h2.section-title {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    /* ================= NAVBAR ================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(7, 14, 52, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      color: #e5ecff;
+    }
+
+    /* 👉 Head / Librarian photo (you can change the image) */
+    .head-photo {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: "C:\Users\Dell\OneDrive\Desktop\OIP.jpeg";
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-center a {
+      color: #e5ecff;
+      padding-bottom: 2px;
+      position: relative;
+    }
+
+    .nav-center a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-center a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.95rem;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: var(--accent-soft);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border: 1px solid rgba(229, 236, 255, 0.7);
+      color: #e5ecff;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(229, 236, 255, 0.1);
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.4rem;
+      color: #e5ecff;
+      cursor: pointer;
+    }
+
+    .profile-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #e5ecff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Profile dropdown */
+    .profile-menu {
+      position: absolute;
+      right: 0;
+      top: 120%;
+      width: 260px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      padding: 0.9rem 0.9rem 0.6rem;
+      display: none;
+      z-index: 1000;
+    }
+
+    .profile-menu.open {
+      display: block;
+    }
+
+    .profile-menu h4 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-menu p {
+      font-size: 0.8rem;
+      color: #4b5563;
+      margin-bottom: 0.1rem;
+    }
+
+    .profile-divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 0.55rem 0;
+    }
+
+    .profile-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-value {
+      font-size: 0.82rem;
+      color: #111827;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-upload {
+      font-size: 0.78rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .profile-upload input[type="file"] {
+      font-size: 0.78rem;
+    }
+
+    /* ================= HERO ================ */
+    .hero {
+      color: #ffffff;
+      padding: 70px 0 60px;
+    }
+
+    .hero-inner {
+      backdrop-filter: blur(8px);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75));
+      border-radius: var(--border-radius-lg);
+      padding: 2.1rem 2rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 1.9rem;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+    }
+
+    .hero-quote {
+      font-style: italic;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-quote-author {
+      font-size: 0.82rem;
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text {
+      font-size: 0.94rem;
+      max-width: 560px;
+      opacity: 0.95;
+    }
+
+    .hero-actions {
+      margin-top: 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .hero-card {
+      background: #f9fafb;
+      color: #111827;
+      border-radius: 18px;
+      padding: 1.4rem 1.3rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-meta span {
+      display: inline-block;
+      margin-right: 0.9rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .stat-box {
+      background: #eff6ff;
+      border-radius: 12px;
+      padding: 0.6rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .stat-number {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    /* ================= CARDS / GRIDS ================ */
+    .white-section {
+      background: #f9fafb;
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 2rem 1.8rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 1.8rem;
+    }
+
+    .about-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-md);
+      padding: 1.2rem 1.1rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+    }
+
+    .about-card h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .about-points li {
+      margin-bottom: 0.35rem;
+      padding-left: 0.9rem;
+      position: relative;
+      font-size: 0.88rem;
+      color: #374151;
+    }
+
+    .about-points li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--border-radius-md);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.87rem;
+      color: #374151;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Resources & Downloads */
+    .resource-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .resource-box {
+      background: #ffffff;
+      border-radius: var(--border-radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.87rem;
+    }
+
+    .resource-box h3 {
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .resource-box ul li {
+      margin-bottom: 0.25rem;
+    }
+
+    .resource-box a {
+      font-size: 0.86rem;
+      color: #1d4ed8;
+    }
+
+    .resource-box a:hover {
+      text-decoration: underline;
+    }
+
+    .download-btn {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #111827;
+      color: #f9fafb;
+      transition: all 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .download-btn.enabled {
+      background: #9ca3af;
+      cursor: allowed;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      background: "C:\Users\Dell\OneDrive\Desktop\OIP.jpeg";
+      margin-bottom: 0.3rem;
+    }
+
+    /* ================= FOOTER ================ */
+    footer {
+      background: "C:\Users\Dell\OneDrive\Desktop\OIP.jpeg";
+      padding: 28px 0 18px;
+      margin-top: 45px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+
+    footer h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .footer-links a {
+      display: inline-block;
+      margin-right: 0.7rem;
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.78rem;
+      margin-top: 1rem;
+      opacity: 0.7;
+    }
+
+    /* ================= MODALS (LOGIN / SIGNUP / FORGOT) ================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.4rem 1.4rem 1rem;
+      width: 100%;
+      max-width: 410px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .modal h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .modal-subtitle {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 0.9rem;
+      top: 0.7rem;
+      font-size: 1.1rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #6b7280;
+    }
+
+    .form-row {
+      margin-bottom: 0.6rem;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.8rem;
+      color: #374151;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-row input {
+      width: 100%;
+      padding: 0.45rem 0.5rem;
+      border-radius: 9px;
+      border: 1px solid #d1d5db;
+      font-size: 0.85rem;
+    }
+
+    .form-row input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+    }
+
+    .form-actions {
+      margin-top: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .form-link {
+      font-size: 0.78rem;
+      color: #2563eb;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .error-text {
+      font-size: 0.78rem;
+      color: #b91c1c;
+      margin-bottom: 0.2rem;
+    }
+
+    .otp-info {
+      font-size: 0.78rem;
+      background: #fef9c3;
+      border-radius: 8px;
+      padding: 0.35rem 0.45rem;
+      margin-bottom: 0.5rem;
+      color: #854d0e;
+    }
+
+    /* ================= RESPONSIVE ================ */
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.8fr);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .nav-center {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-block;
+      }
+
+      .hero-inner {
+        padding: 1.7rem 1.4rem;
+      }
+
+      .white-section {
+        padding: 1.6rem 1.4rem;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER / NAVBAR ========== -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-left">
+          <!-- 👉 Replace src with your Head/Librarian image file -->
+          <img src="C:\Users\Dell\OneDrive\Desktop\loyola logo.jpeg" alt="Head of PG Library" class="head-photo" />
+          <div class="logo-text">
+            <span>ANDHRA LOYOLA PG LIBRARY</span>
+            <span>Postgraduate eLibrary • Vijayawada</span>
+          </div>
+        </div>
+
+        <div class="nav-center" id="navCenter">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#resources">PG Resources</a>
+          <a href="#question-papers">Model & Question Papers</a>
+          <a href="#syllabus">Syllabus</a>
+        </div>
+
+        <div class="nav-right" id="authArea">
+          <!-- Filled by JS: Login / Signup OR Profile -->
+        </div>
+
+        <div class="mobile-toggle" id="mobileToggle">☰</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <h1 class="hero-title">
+            Your <span class="hero-highlight">Digital Gateway</span> to
+            Andhra Loyola PG Library.
+          </h1>
+          <p class="hero-quote">
+            “The only thing that you absolutely have to know, is the location of the library.”
+          </p>
+          <p class="hero-quote-author">— Albert Einstein</p>
+          <p class="hero-text">
+            The PG Library of Andhra Loyola College supports MBA, MCA and other PG programmes
+            with curated print collections, e-resources, old question papers, syllabi and
+            national digital library links.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroExploreBtn">Explore e-Resources</button>
+            <button class="btn btn-outline-light" id="heroLoginBtn">Login / Signup</button>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Library at a Glance</h3>
+          <div class="hero-meta">
+            <span>👨‍🎓 450+ PG Students</span>
+            <span>👩‍🏫 46 Staff</span>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-number">15,000+</span>
+              Books &amp; Titles
+            </div>
+            <div class="stat-box">
+              <span class="stat-number">77+</span>
+              Journals &amp; Magazines
+            </div>
+            <div class="stat-box">
+              <span class="stat-number">35</span>
+              Internet Terminals
+            </div>
+            <div class="stat-box">
+              <span class="stat-number">CDs &amp; DVDs</span>
+              for reference &amp; projects
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container white-section">
+      <h2 class="section-title">About PG Library</h2>
+      <p class="section-subtitle">
+        The PG Library of Andhra Loyola College caters to the information needs of PG students
+        and staff with an excellent collection, open access system, automation and e-resources.
+      </p>
+
+      <div class="about-grid">
+        <div>
+          <div class="about-card">
+            <h3>General Information</h3>
+            <ul class="about-points">
+              <li>Serves ~450 PG students and 46 staff with a rich collection of books and journals. :contentReference[oaicite:1]{index=1}</li>
+              <li>Open access system for quick and better usage of resources.</li>
+              <li>Automated collection with OPAC on intranet and barcode-based circulation. :contentReference[oaicite:2]{index=2}</li>
+              <li>Separate e-learning hall with Wi-Fi around the library. :contentReference[oaicite:3]{index=3}</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>Collection & Facilities</h3>
+            <ul class="about-points">
+              <li>Over 16,000 books and nearly 8,000 titles in the PG Library. :contentReference[oaicite:4]{index=4}</li>
+              <li>Indian & foreign journals, magazines, newspapers and AV materials (CDs, DVDs).</li>
+              <li>Free internet access with multiple terminals for students and staff. :contentReference[oaicite:5]{index=5}</li>
+              <li>Library rules include borrowing limits, due dates and reading room timing 8:30 am – 5:00 pm. :contentReference[oaicite:6]{index=6}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="about-card">
+            <h3>Vision & Mission</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.6rem;">
+              To be a dynamic academic hub that supports teaching, learning, research and
+              lifelong learning for PG students of Andhra Loyola College.
+            </p>
+            <ul class="about-points">
+              <li>Provide access to print and digital resources across disciplines.</li>
+              <li>Leverage national e-initiatives like NDLI, NPTEL, SWAYAM, e-Shodh Sindhu, etc. :contentReference[oaicite:7]{index=7}</li>
+              <li>Support PG programmes like MBA, MCA and M.Sc. courses with syllabus, question papers and model papers.</li>
+              <li>Create a technology-enabled, inclusive reading and research environment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services">
+    <div class="container white-section">
+      <h2 class="section-title">Library Services</h2>
+      <p class="section-subtitle">
+        Along with traditional book lending, the PG Library offers reference help, e-resources,
+        digital services and competitive exam support.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Circulation & Lending</h3>
+          <p>
+            Open access shelves and automated barcode circulation. Students can borrow multiple
+            books with defined loan periods and overdue rules.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Reference & OPAC</h3>
+          <p>
+            Assistance in locating books, journals and e-resources. Computerized OPAC for
+            searching by title, author, subject and keywords.
+          </p>
+        </div>
+        <div class="card">
+          <h3>E-Resources & Consortia</h3>
+          <p>
+            Access to open access e-books, e-journals, NDLI, INFLIBNET resources and
+            courseware platforms curated for PG students.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Old Question Papers</h3>
+          <p>
+            Semester-wise MBA, MCA and M.Sc. question papers archived online to help
+            students prepare for university and autonomous exams. :contentReference[oaicite:8]{index=8}
+          </p>
+        </div>
+        <div class="card">
+          <h3>Syllabus Support</h3>
+          <p>
+            PG syllabus links (MBA, MCA, M.Sc.) to help students follow the exact curriculum
+            and examination pattern. :contentReference[oaicite:9]{index=9}
+          </p>
+        </div>
+        <div class="card">
+          <h3>Competitive Exam Links</h3>
+          <p>
+            Collection of useful links for UPSC, APPSC, UGC-NET, scholarships and current
+            affairs from the PG Library blog. :contentReference[oaicite:10]{index=10}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PG LIBRARY RESOURCES (FROM BLOG) ========== -->
+  <section id="resources">
+    <div class="container white-section">
+      <h2 class="section-title">PG Library Online Resources</h2>
+      <p class="section-subtitle">
+        These links mirror the sections available on the official
+        <strong>ANDHRA LOYOLA PG LIBRARY</strong> blog and related college library pages.
+        Users can browse them even before login; downloads will be enabled after login.
+      </p>
+
+      <div class="resource-columns">
+        <div class="resource-box">
+          <h3>PG Library Blog Sections</h3>
+          <span class="badge">From alcpglibrary.blogspot.com</span>
+          <ul>
+            <li><a href="https://alcpglibrary.blogspot.com/p/blog-page_20.html" target="_blank">Library Rules</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/collection.html" target="_blank">Collection</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/e-resources_55.html" target="_blank">E-Resources</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/question-papers.html" target="_blank">Old Question Papers</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/syllabus.html" target="_blank">Syllabus</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/digital-library.html" target="_blank">E-Books / Digital Library</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/gallery.html" target="_blank">Gallery</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/news-papers.html" target="_blank">News Papers</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/blog-page.html" target="_blank">General Information</a></li>
+            <li><a href="https://alcpglibrary.blogspot.com/p/new-arrivals.html" target="_blank">New Arrivals</a></li>
+          </ul>
+        </div>
+
+        <div class="resource-box">
+          <h3>National E-Resources</h3>
+          <span class="badge">NDLI & INFLIBNET</span>
+          <ul>
+            <li><a href="https://ndl.iitkgp.ac.in/" target="_blank">National Digital Library (NDLI)</a></li>
+            <li><a href="https://ess.inflibnet.ac.in/" target="_blank">e-Shodh Sindhu</a></li>
+            <li><a href="https://shodhganga.inflibnet.ac.in/" target="_blank">Shodhganga – Indian Theses</a></li>
+            <li><a href="https://vidwan.inflibnet.ac.in/" target="_blank">VIDWAN – Expert Database</a></li>
+            <li><a href="https://epgp.inflibnet.ac.in/" target="_blank">e-PG Pathshala</a></li>
+            <li><a href="https://nptel.ac.in" target="_blank">NPTEL Courses</a></li>
+            <li><a href="https://www.swayamprabha.gov.in" target="_blank">SWAYAM PRABHA</a></li>
+            <li><a href="http://ugcmoocs.inflibnet.ac.in/ugcmoocs/moocs_courses.php" target="_blank">UG/PG MOOCs</a></li>
+          </ul>
+        </div>
+
+        <div class="resource-box">
+          <h3>E-Books & E-Journals</h3>
+          <span class="badge">Open Access</span>
+          <ul>
+            <li><a href="https://doaj.org/" target="_blank">Directory of Open Access Journals (DOAJ)</a></li>
+            <li><a href="https://www.doabooks.org/" target="_blank">Directory of Open Access Books (DOAB)</a></li>
+            <li><a href="https://www.springeropen.com/journals" target="_blank">Springer Open Journals</a></li>
+            <li><a href="https://academic.oup.com/journals/pages/open_access" target="_blank">Oxford Open Access</a></li>
+            <li><a href="https://www.tandfonline.com/openaccess" target="_blank">Taylor &amp; Francis Open Access</a></li>
+            <li><a href="https://www.ncbi.nlm.nih.gov/pmc/" target="_blank">PubMed Central (PMC)</a></li>
+            <li><a href="https://dev.gutenberg.org/" target="_blank">Project Gutenberg</a></li>
+            <li><a href="https://librivox.org/" target="_blank">LibriVox – Free Audiobooks</a></li>
+          </ul>
+        </div>
+
+        <div class="resource-box">
+          <h3>Competitive Exams & Career</h3>
+          <span class="badge">From PG Library Links</span>
+          <ul>
+            <li><a href="https://www.upsc.gov.in" target="_blank">UPSC</a></li>
+            <li><a href="https://www.psc.ap.gov.in" target="_blank">APPSC</a></li>
+            <li><a href="https://employmentnews.gov.in" target="_blank">Employment News</a></li>
+            <li><a href="https://www.gktoday.in" target="_blank">GK Today</a></li>
+            <li><a href="https://scholarships.gov.in" target="_blank">National Scholarships Portal</a></li>
+            <li><a href="https://www.freejobalert.com" target="_blank">Free Job Alert</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MODEL PAPERS & QUESTION PAPERS ========== -->
+  <section id="question-papers">
+    <div class="container white-section">
+      <h2 class="section-title">Model Papers & Previous Question Papers</h2>
+      <p class="section-subtitle">
+        Below are key links for MBA, MCA and other PG question papers. You can view the list
+        before login, but <strong>downloads will work only after login.</strong>
+      </p>
+
+      <div class="resource-columns">
+        <div class="resource-box">
+          <h3>MBA – Question Papers</h3>
+          <ul>
+            <li>Semester End Examinations – various years (Autonomous / PG). :contentReference[oaicite:11]{index=11}</li>
+            <li>Mid exam papers for I & II year MBA.</li>
+          </ul>
+          <button
+            class="download-btn require-login"
+            data-download-link="https://alcpglibrary.blogspot.com/p/question-papers.html"
+          >
+            Open MBA Question Papers (Login to continue)
+          </button>
+        </div>
+
+        <div class="resource-box">
+          <h3>MCA – Question Papers</h3>
+          <ul>
+            <li>MCA I–V Semester question papers and mid papers. :contentReference[oaicite:12]{index=12}</li>
+            <li>Autonomous examination papers archived from 2015 onwards.</li>
+          </ul>
+          <button
+            class="download-btn require-login"
+            data-download-link="https://alcpglibrary.blogspot.com/p/question-papers.html"
+          >
+            Open MCA Question Papers (Login to continue)
+          </button>
+        </div>
+
+        <div class="resource-box">
+          <h3>Model Papers (MBA & MCA)</h3>
+          <ul>
+            <li>Dedicated model paper link for practice exams. :contentReference[oaicite:13]{index=13}</li>
+          </ul>
+          <button
+            class="download-btn require-login"
+            data-download-link="https://alcpglibrary.blogspot.com/p/question-papers.html"
+          >
+            Open Model Papers (Login to continue)
+          </button>
+        </div>
+
+        <div class="resource-box">
+          <h3>M.Sc. Question Papers</h3>
+          <ul>
+            <li>Question papers for Botany, Chemistry, Physics, Mathematics, Biotechnology, VisCom etc. :contentReference[oaicite:14]{index=14}</li>
+          </ul>
+          <button
+            class="download-btn require-login"
+            data-download-link="https://alcpglibrary.blogspot.com/p/question-papers.html"
+          >
+            Open M.Sc. Question Papers (Login to continue)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SYLLABUS SECTION ========== -->
+  <section id="syllabus">
+    <div class="container white-section">
+      <h2 class="section-title">PG Syllabus – MBA & MCA</h2>
+      <p class="section-subtitle">
+        Official syllabus documents are hosted via Google Drive links on the PG Library blog.
+        Preview is visible to everyone; <strong>clicking “Open Syllabus” requires login.</strong>
+      </p>
+
+      <div class="resource-columns">
+        <div class="resource-box">
+          <h3>MBA Syllabus</h3>
+          <ul>
+            <li>MBA – I Semester Syllabus</li>
+            <li>Updated MBA syllabus for all semesters. :contentReference[oaicite:15]{index=15}</li>
+          </ul>
+          <button
+            class="download-btn require-login"
+            data-download-link="https://alcpglibrary.blogspot.com/p/syllabus.html"
+          >
+            Open MBA Syllabus (Login to continue)
+          </button>
+        </div>
+
+        <div class="resource-box">
+          <h3>MCA Syllabus</h3>
+          <ul>
+            <li>MCA I &amp; II Semester Syllabus.</li>
+            <li>MCA III &amp; IV Semester Syllabus. :contentReference[oaicite:16]{index=16}</li>
+          </ul>
+          <button
+            class="download-btn require-login"
+            data-download-link="https://alcpglibrary.blogspot.com/p/syllabus.html"
+          >
+            Open MCA Syllabus (Login to continue)
+          </button>
+        </div>
+
+        <div class="resource-box">
+          <h3>Other PG Syllabus</h3>
+          <ul>
+            <li>M.Sc. Chemistry, Physics and Mathematics syllabus links. :contentReference[oaicite:17]{index=17}</li>
+          </ul>
+          <button
+            class="download-btn require-login"
+            data-download-link="https://alcpglibrary.blogspot.com/p/syllabus.html"
+          >
+            Open M.Sc. Syllabus (Login to continue)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Andhra Loyola PG Library</h4>
+          <p style="font-size:0.85rem;">
+            Fr. Gordon Library – PG Section supports postgraduate programmes with print and
+            digital resources, online courseware and question paper archives.
+          </p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#resources">PG Resources</a>
+            <a href="#question-papers">Question Papers</a>
+            <a href="#syllabus">Syllabus</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; <span id="year"></span> Andhra Loyola PG Library – PG Section. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== MODALS ========== -->
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" data-close-modal="loginModal">&times;</button>
+      <h3>Login to eLibrary</h3>
+      <p class="modal-subtitle">
+        Use your registered email ID or mobile number and password.
+      </p>
+      <div id="loginError" class="error-text" style="display:none;"></div>
+
+      <div class="form-row">
+        <label for="loginIdentifier">Email / Mobile</label>
+        <input id="loginIdentifier" type="text" placeholder="example@college.com / 9xxxxxxxxx" />
+      </div>
+      <div class="form-row">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" />
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="loginSubmitBtn">Login</button>
+      </div>
+      <div style="margin-top:0.5rem; display:flex; justify-content:space-between; font-size:0.8rem;">
+        <span class="form-link" id="openSignupLink">New user? Sign up</span>
+        <span class="form-link" id="openForgotLink">Forgot password?</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP MODAL (STEP 1: DETAILS, STEP 2: OTP) -->
+  <div class="modal-backdrop" id="signupModal">
+    <div class="modal">
+      <button class="modal-close" data-close-modal="signupModal">&times;</button>
+      <h3>Create your eLibrary account</h3>
+      <p class="modal-subtitle">
+        Fill your details to access PG e-resources, question papers and syllabus.
+      </p>
+      <div id="signupError" class="error-text" style="display:none;"></div>
+
+      <!-- STEP 1 -->
+      <div id="signupStep1">
+        <div class="form-row">
+          <label for="suName">Name</label>
+          <input id="suName" type="text" placeholder="Full Name" />
+        </div>
+        <div class="form-row">
+          <label for="suCollege">College Name</label>
+          <input id="suCollege" type="text" placeholder="Andhra Loyola College / Other" />
+        </div>
+        <div class="form-row">
+          <label for="suRoll">Roll Number</label>
+          <input id="suRoll" type="text" placeholder="Roll / Reg. No." />
+        </div>
+        <div class="form-row">
+          <label for="suGroup">Group / Programme</label>
+          <input id="suGroup" type="text" placeholder="MBA / MCA / M.Sc. ..." />
+        </div>
+        <div class="form-row">
+          <label for="suPlace">Place</label>
+          <input id="suPlace" type="text" placeholder="City / Town" />
+        </div>
+        <div class="form-row">
+          <label for="suEmail">Email</label>
+          <input id="suEmail" type="email" placeholder="example@domain.com" />
+        </div>
+        <div class="form-row">
+          <label for="suContact">Contact Number</label>
+          <input id="suContact" type="tel" placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-row">
+          <label for="suPassword">Password</label>
+          <input id="suPassword" type="password" placeholder="Create password" />
+        </div>
+        <div class="form-row">
+          <label for="suConfirmPassword">Confirm Password</label>
+          <input id="suConfirmPassword" type="password" placeholder="Re-enter password" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-outline-light" style="background:#111827; color:#f9fafb;" id="signupNextBtn">
+            Continue to OTP
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: OTP -->
+      <div id="signupStep2" style="display:none;">
+        <div class="otp-info">
+          For a real deployment, an OTP would be sent to your registered <strong>email</strong>
+          and <strong>mobile</strong>. For this demo, your OTP is:
+          <strong id="demoOtpDisplay"></strong>
+        </div>
+        <div class="form-row">
+          <label for="suOtpInput">Enter OTP (email / mobile)</label>
+          <input id="suOtpInput" type="text" maxlength="6" placeholder="6-digit OTP" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-outline-light" style="background:#374151; color:#f9fafb;" id="signupBackBtn">
+            &larr; Back
+          </button>
+          <button class="btn btn-primary" id="signupConfirmBtn">
+            Verify &amp; Create Account
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top:0.6rem; font-size:0.8rem; text-align:center;">
+        Already registered? <span class="form-link" id="signupToLoginLink">Login here</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div class="modal-backdrop" id="forgotModal">
+    <div class="modal">
+      <button class="modal-close" data-close-modal="forgotModal">&times;</button>
+      <h3>Reset your password</h3>
+      <p class="modal-subtitle">
+        Enter your registered email ID to receive an OTP (simulated in this demo).
+      </p>
+      <div id="forgotError" class="error-text" style="display:none;"></div>
+
+      <div id="forgotStep1">
+        <div class="form-row">
+          <label for="fpEmail">Registered Email</label>
+          <input id="fpEmail" type="email" placeholder="example@domain.com" />
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="forgotSendOtpBtn">
+            Send OTP
+          </button>
+        </div>
+      </div>
+
+      <div id="forgotStep2" style="display:none;">
+        <div class="otp-info">
+          For actual production, OTP will be sent by email. For this demo, your reset OTP is:
+          <strong id="forgotDemoOtpDisplay"></strong>
+        </div>
+        <div class="form-row">
+          <label for="fpOtp">Enter OTP</label>
+          <input id="fpOtp" type="text" maxlength="6" placeholder="6-digit OTP" />
+        </div>
+        <div class="form-row">
+          <label for="fpNewPassword">New Password</label>
+          <input id="fpNewPassword" type="password" placeholder="New password" />
+        </div>
+        <div class="form-row">
+          <label for="fpConfirmPassword">Confirm New Password</label>
+          <input id="fpConfirmPassword" type="password" placeholder="Re-enter new password" />
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-outline-light" style="background:#374151; color:#f9fafb;" id="forgotBackBtn">
+            &larr; Back
+          </button>
+          <button class="btn btn-primary" id="forgotResetBtn">
+            Reset Password
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCRIPT (AUTH + OTP + GATING) ========== -->
+  <script>
+    // ------------------- Helpers -------------------
+    const yearSpan = document.getElementById("year");
+    if (yearSpan) {
+      yearSpan.textContent = new Date().getFullYear();
+    }
+
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navCenter = document.getElementById("navCenter");
+    if (mobileToggle && navCenter) {
+      mobileToggle.addEventListener("click", () => {
+        const display = navCenter.style.display;
+        navCenter.style.display = !display || display === "none" ? "flex" : "none";
+      });
+    }
+
+    // Scroll shortcuts
+    const heroExploreBtn = document.getElementById("heroExploreBtn");
+    if (heroExploreBtn) {
+      heroExploreBtn.addEventListener("click", () => {
+        document.querySelector("#resources")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    // ------------------- Auth & LocalStorage -------------------
+    const STORAGE_KEY_USERS = "alcpg_users";
+    const STORAGE_KEY_CURRENT = "alcpg_current_user";
+
+    function loadUsers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_USERS);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      const email = localStorage.getItem(STORAGE_KEY_CURRENT);
+      if (!email) return null;
+      return loadUsers().find(u => u.email === email);
+    }
+
+    function setCurrentUser(email) {
+      localStorage.setItem(STORAGE_KEY_CURRENT, email);
+      renderAuthArea();
+    }
+
+    function clearCurrentUser() {
+      localStorage.removeItem(STORAGE_KEY_CURRENT);
+      renderAuthArea();
+    }
+
+    // ------------------- Top-right Auth Area -------------------
+    const authArea = document.getElementById("authArea");
+    let profileMenuEl = null;
+
+    function renderAuthArea() {
+      const user = getCurrentUser();
+      if (!authArea) return;
+
+      authArea.innerHTML = "";
+
+      if (!user) {
+        // Not logged in: show Login / Signup
+        const btnLogin = document.createElement("button");
+        btnLogin.className = "btn btn-outline-light";
+        btnLogin.textContent = "Login";
+        btnLogin.addEventListener("click", () => openModal("loginModal"));
+
+        const btnSignup = document.createElement("button");
+        btnSignup.className = "btn btn-primary";
+        btnSignup.textContent = "Signup";
+        btnSignup.addEventListener("click", () => openModal("signupModal"));
+
+        authArea.appendChild(btnLogin);
+        authArea.appendChild(btnSignup);
+      } else {
+        // Logged in: show profile badge
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "relative";
+
+        const badge = document.createElement("div");
+        badge.className = "profile-badge";
+        badge.textContent = (user.name || user.email || "?").trim()[0]?.toUpperCase() || "U";
+
+        badge.addEventListener("click", e => {
+          e.stopPropagation();
+          if (!profileMenuEl) profileMenuEl = createProfileMenu(user);
+          if (!wrapper.contains(profileMenuEl)) {
+            wrapper.appendChild(profileMenuEl);
+          }
+          profileMenuEl.classList.toggle("open");
+        });
+
+        wrapper.appendChild(badge);
+        authArea.appendChild(wrapper);
+      }
+    }
+
+    function createProfileMenu(user) {
+      const menu = document.createElement("div");
+      menu.className = "profile-menu";
+
+      const title = document.createElement("h4");
+      title.textContent = user.name || "User";
+      menu.appendChild(title);
+
+      const mailP = document.createElement("p");
+      mailP.textContent = user.email;
+      menu.appendChild(mailP);
+
+      const phoneP = document.createElement("p");
+      phoneP.textContent = user.contact || "";
+      menu.appendChild(phoneP);
+
+      const divider1 = document.createElement("div");
+      divider1.className = "profile-divider";
+      menu.appendChild(divider1);
+
+      const profileFields = [
+        ["College", user.college || ""],
+        ["Group", user.group || ""],
+        ["Roll No.", user.roll || ""],
+        ["Place", user.place || ""],
+      ];
+
+      profileFields.forEach(([label, value]) => {
+        if (!value) return;
+        const lbl = document.createElement("div");
+        lbl.className = "profile-label";
+        lbl.textContent = label;
+        const val = document.createElement("div");
+        val.className = "profile-value";
+        val.textContent = value;
+        menu.appendChild(lbl);
+        menu.appendChild(val);
+      });
+
+      const divider2 = document.createElement("div");
+      divider2.className = "profile-divider";
+      menu.appendChild(divider2);
+
+      const uploadDiv = document.createElement("div");
+      uploadDiv.className = "profile-upload";
+      uploadDiv.innerHTML = "Upload profile / head photo (local preview):";
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = "image/*";
+      fileInput.addEventListener("change", event => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const imgData = e.target.result;
+            // Save to localStorage as sample; in real app, upload to server
+            const users = loadUsers();
+            const idx = users.findIndex(u => u.email === user.email);
+            if (idx >= 0) {
+              users[idx].profileImage = imgData;
+              saveUsers(users);
+            }
+            // Update navbar head photo as a small touch
+            const headImg = document.querySelector(".head-photo");
+            if (headImg) headImg.src = imgData;
+          } catch {}
+        };
+        reader.readAsDataURL(file);
+      });
+      uploadDiv.appendChild(fileInput);
+      menu.appendChild(uploadDiv);
+
+      const divider3 = document.createElement("div");
+      divider3.className = "profile-divider";
+      menu.appendChild(divider3);
+
+      const logoutBtn = document.createElement("button");
+      logoutBtn.className = "btn btn-outline-light";
+      logoutBtn.style.width = "100%";
+      logoutBtn.style.background = "#b91c1c";
+      logoutBtn.style.color = "#f9fafb";
+      logoutBtn.textContent = "Logout";
+      logoutBtn.addEventListener("click", () => {
+        clearCurrentUser();
+        menu.classList.remove("open");
+      });
+
+      menu.appendChild(logoutBtn);
+      return menu;
+    }
+
+    // Close profile menu when clicking outside
+    document.addEventListener("click", () => {
+      if (profileMenuEl) profileMenuEl.classList.remove("open");
+    });
+
+    // ------------------- Modals Control -------------------
+    function openModal(id) {
+      document.getElementById(id)?.classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove("open");
+    }
+
+    document.querySelectorAll(".modal-close").forEach(btn => {
+      const target = btn.getAttribute("data-close-modal");
+      btn.addEventListener("click", () => {
+        if (target) closeModal(target);
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    const heroLoginBtn = document.getElementById("heroLoginBtn");
+    if (heroLoginBtn) {
+      heroLoginBtn.addEventListener("click", () => openModal("loginModal"));
+    }
+
+    // ------------------- Login Logic -------------------
+    const loginModal = document.getElementById("loginModal");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const loginError = document.getElementById("loginError");
+
+    if (loginSubmitBtn) {
+      loginSubmitBtn.addEventListener("click", () => {
+        const idInput = document.getElementById("loginIdentifier");
+        const passInput = document.getElementById("loginPassword");
+        const identifier = idInput?.value.trim();
+        const password = passInput?.value;
+
+        if (!identifier || !password) {
+          loginError.textContent = "Please enter both email/mobile and password.";
+          loginError.style.display = "block";
+          return;
+        }
+
+        const users = loadUsers();
+        const user = users.find(
+          u => u.email === identifier || u.contact === identifier
+        );
+
+        if (!user || user.password !== password) {
+          loginError.textContent = "Invalid login details. Please check and try again.";
+          loginError.style.display = "block";
+          return;
+        }
+
+        loginError.style.display = "none";
+        setCurrentUser(user.email);
+        closeModal("loginModal");
+        alert("Login successful!");
+      });
+    }
+
+    // Open signup / forgot from login modal
+    const openSignupLink = document.getElementById("openSignupLink");
+    const openForgotLink = document.getElementById("openForgotLink");
+    if (openSignupLink) {
+      openSignupLink.addEventListener("click", () => {
+        closeModal("loginModal");
+        openModal("signupModal");
+      });
+    }
+    if (openForgotLink) {
+      openForgotLink.addEventListener("click", () => {
+        closeModal("loginModal");
+        openModal("forgotModal");
+      });
+    }
+
+    // ------------------- Signup Logic (Two-step with OTP) -------------------
+    let signupPendingUser = null;
+    let signupOtp = null;
+
+    const signupError = document.getElementById("signupError");
+    const signupStep1 = document.getElementById("signupStep1");
+    const signupStep2 = document.getElementById("signupStep2");
+    const signupNextBtn = document.getElementById("signupNextBtn");
+    const signupBackBtn = document.getElementById("signupBackBtn");
+    const signupConfirmBtn = document.getElementById("signupConfirmBtn");
+    const demoOtpDisplay = document.getElementById("demoOtpDisplay");
+    const suOtpInput = document.getElementById("suOtpInput");
+
+    function goToSignupStep(step) {
+      if (step === 1) {
+        signupStep1.style.display = "block";
+        signupStep2.style.display = "none";
+      } else {
+        signupStep1.style.display = "none";
+        signupStep2.style.display = "block";
+      }
+      signupError.style.display = "none";
+    }
+
+    if (signupNextBtn) {
+      signupNextBtn.addEventListener("click", () => {
+        const name = document.getElementById("suName").value.trim();
+        const college = document.getElementById("suCollege").value.trim();
+        const roll = document.getElementById("suRoll").value.trim();
+        const group = document.getElementById("suGroup").value.trim();
+        const place = document.getElementById("suPlace").value.trim();
+        const email = document.getElementById("suEmail").value.trim();
+        const contact = document.getElementById("suContact").value.trim();
+        const password = document.getElementById("suPassword").value;
+        const confirmPassword = document.getElementById("suConfirmPassword").value;
+
+        if (!name || !college || !roll || !group || !place ||
+            !email || !contact || !password || !confirmPassword) {
+          signupError.textContent = "Please fill all fields before continuing.";
+          signupError.style.display = "block";
+          return;
+        }
+        if (password !== confirmPassword) {
+          signupError.textContent = "Passwords do not match.";
+          signupError.style.display = "block";
+          return;
+        }
+        const users = loadUsers();
+        if (users.some(u => u.email === email)) {
+          signupError.textContent = "This email is already registered.";
+          signupError.style.display = "block";
+          return;
+        }
+        if (users.some(u => u.contact === contact)) {
+          signupError.textContent = "This mobile number is already registered.";
+          signupError.style.display = "block";
+          return;
+        }
+
+        signupPendingUser = {
+          name,
+          college,
+          roll,
+          group,
+          place,
+          email,
+          contact,
+          password
+        };
+
+        // Generate demo OTP
+        signupOtp = String(Math.floor(100000 + Math.random() * 900000));
+        demoOtpDisplay.textContent = signupOtp;
+        suOtpInput.value = "";
+
+        goToSignupStep(2);
+      });
+    }
+
+    if (signupBackBtn) {
+      signupBackBtn.addEventListener("click", () => {
+        goToSignupStep(1);
+      });
+    }
+
+    if (signupConfirmBtn) {
+      signupConfirmBtn.addEventListener("click", () => {
+        const enteredOtp = suOtpInput.value.trim();
+        if (!enteredOtp) {
+          signupError.textContent = "Please enter the OTP.";
+          signupError.style.display = "block";
+          return;
+        }
+        if (enteredOtp !== signupOtp) {
+          signupError.textContent = "Invalid OTP. Please check and try again.";
+          signupError.style.display = "block";
+          return;
+        }
+
+        const users = loadUsers();
+        users.push(signupPendingUser);
+        saveUsers(users);
+        setCurrentUser(signupPendingUser.email);
+        signupPendingUser = null;
+        signupOtp = null;
+
+        alert("Account created successfully! You are now logged in.");
+        closeModal("signupModal");
+      });
+    }
+
+    const signupToLoginLink = document.getElementById("signupToLoginLink");
+    if (signupToLoginLink) {
+      signupToLoginLink.addEventListener("click", () => {
+        closeModal("signupModal");
+        openModal("loginModal");
+      });
+    }
+
+    // ------------------- Forgot Password Logic -------------------
+    let forgotTargetEmail = null;
+    let forgotOtp = null;
+
+    const forgotError = document.getElementById("forgotError");
+    const forgotStep1 = document.getElementById("forgotStep1");
+    const forgotStep2 = document.getElementById("forgotStep2");
+    const forgotSendOtpBtn = document.getElementById("forgotSendOtpBtn");
+    const forgotBackBtn = document.getElementById("forgotBackBtn");
+    const forgotResetBtn = document.getElementById("forgotResetBtn");
+    const forgotDemoOtpDisplay = document.getElementById("forgotDemoOtpDisplay");
+
+    function goToForgotStep(step) {
+      if (step === 1) {
+        forgotStep1.style.display = "block";
+        forgotStep2.style.display = "none";
+      } else {
+        forgotStep1.style.display = "none";
+        forgotStep2.style.display = "block";
+      }
+      forgotError.style.display = "none";
+    }
+
+    if (forgotSendOtpBtn) {
+      forgotSendOtpBtn.addEventListener("click", () => {
+        const email = document.getElementById("fpEmail").value.trim();
+        if (!email) {
+          forgotError.textContent = "Please enter your registered email.";
+          forgotError.style.display = "block";
+          return;
+        }
+        const users = loadUsers();
+        const user = users.find(u => u.email === email);
+        if (!user) {
+          forgotError.textContent = "No account found with this email.";
+          forgotError.style.display = "block";
+          return;
+        }
+        forgotTargetEmail = email;
+        forgotOtp = String(Math.floor(100000 + Math.random() * 900000));
+        forgotDemoOtpDisplay.textContent = forgotOtp;
+
+        goToForgotStep(2);
+      });
+    }
+
+    if (forgotBackBtn) {
+      forgotBackBtn.addEventListener("click", () => {
+        goToForgotStep(1);
+      });
+    }
+
+    if (forgotResetBtn) {
+      forgotResetBtn.addEventListener("click", () => {
+        const otpEntered = document.getElementById("fpOtp").value.trim();
+        const newPass = document.getElementById("fpNewPassword").value;
+        const confirmPass = document.getElementById("fpConfirmPassword").value;
+
+        if (!otpEntered || !newPass || !confirmPass) {
+          forgotError.textContent = "Please fill OTP and both password fields.";
+          forgotError.style.display = "block";
+          return;
+        }
+        if (otpEntered !== forgotOtp) {
+          forgotError.textContent = "Invalid OTP.";
+          forgotError.style.display = "block";
+          return;
+        }
+        if (newPass !== confirmPass) {
+          forgotError.textContent = "Passwords do not match.";
+          forgotError.style.display = "block";
+          return;
+        }
+
+        const users = loadUsers();
+        const idx = users.findIndex(u => u.email === forgotTargetEmail);
+        if (idx === -1) {
+          forgotError.textContent = "Unexpected error: user not found.";
+          forgotError.style.display = "block";
+          return;
+        }
+
+        users[idx].password = newPass;
+        saveUsers(users);
+        forgotOtp = null;
+        forgotTargetEmail = null;
+
+        alert("Password reset successfully. You can now log in.");
+        closeModal("forgotModal");
+        openModal("loginModal");
+      });
+    }
+
+    // ------------------- Download Gating (Login required) -------------------
+    function userIsLoggedIn() {
+      return !!getCurrentUser();
+    }
+
+    document.querySelectorAll(".require-login").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const link = btn.getAttribute("data-download-link");
+        if (!userIsLoggedIn()) {
+          alert("Please login or signup to access downloads.");
+          openModal("loginModal");
+          return;
+        }
+        if (link) {
+          window.open(link, "_blank");
+        }
+      });
+    });
+
+    // ------------------- Init -------------------
+    renderAuthArea();
+
+    // Load profile image from localStorage (if any)
+    (function restoreProfileImage() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const users = loadUsers();
+      const fullUser = users.find(u => u.email === user.email);
+      if (fullUser && fullUser.profileImage) {
+        const headImg = document.querySelector(".head-photo");
+        if (headImg) headImg.src = fullUser.profileImage;
+      }
+    })();
+
+    // Reset signup & forgot forms when modals open
+    const signupModalEl = document.getElementById("signupModal");
+    if (signupModalEl) {
+      signupModalEl.addEventListener("transitionend", () => {});
+    }
+
+    // Quick: whenever signup modal is opened, reset to step 1
+    const observer = new MutationObserver(mutations => {
+      mutations.forEach(m => {
+        if (m.target.id === "signupModal" && m.attributeName === "class") {
+          const isOpen = m.target.classList.contains("open");
+          if (isOpen) {
+            goToSignupStep(1);
+            document.getElementById("suOtpInput").value = "";
+          }
+        }
+        if (m.target.id === "forgotModal" && m.attributeName === "class") {
+          const isOpen = m.target.classList.contains("open");
+          if (isOpen) {
+            goToForgotStep(1);
+            document.getElementById("fpOtp").value = "";
+            document.getElementById("fpNewPassword").value = "";
+            document.getElementById("fpConfirmPassword").value = "";
+          }
+        }
+      });
+    });
+    observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class"] });
+  </script>
+</body>
+</html>
